@@ -1,0 +1,35 @@
+/* src/styles/tokens.css
+ *
+ * Segunda dirección visual: sidebar + chat de burbujas, paleta clara
+ * con acento verde esmeralda -- más cercano a lo convencional de apps
+ * de bienestar, a pedido explícito.
+ */
+
+:root {
+  /* ---------- Color ---------- */
+  --color-bg: #FAFAF7;
+  --color-sidebar-bg: #F7F7F3;
+  --color-card-bg: #FFFFFF;
+  --color-ink: #21262B;
+  --color-ink-soft: #6B7280;
+  --color-teal: #0E8F6F;
+  --color-teal-soft: #E3F4EE;
+  --color-clay: #B97A56;
+  --color-line: #E7E5E0;
+  --color-alert: #A6432E;
+  --color-alert-soft: #F5E6E2;
+
+  /* ---------- Tipografía ---------- */
+  --font-body: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Karla', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* ---------- Layout ---------- */
+  --sidebar-width: 280px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 100px;
+  --max-width-content: 720px;
+
+  --shadow-soft: 0 1px 3px rgba(33, 38, 43, 0.06), 0 1px 2px rgba(33, 38, 43, 0.04);
+}

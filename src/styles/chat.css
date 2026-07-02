@@ -1,0 +1,191 @@
+/* src/styles/chat.css */
+
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-card-bg);
+}
+
+.chat-header h1 {
+  font-size: 1.3rem;
+}
+
+.chat-header-sub {
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+  margin-top: 2px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.status-badge--ok {
+  background: var(--color-teal-soft);
+  color: var(--color-teal);
+}
+
+.status-badge--off {
+  background: var(--color-alert-soft);
+  color: var(--color-alert);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 28px 32px;
+  max-width: var(--max-width-content);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.chat-hint {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+}
+
+.chat-empty {
+  margin: auto;
+  text-align: center;
+  color: var(--color-ink-soft);
+}
+
+.chat-empty-sub {
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+.message-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 75%;
+}
+
+.message-row--assistant {
+  align-items: flex-start;
+  align-self: flex-start;
+}
+
+.message-row--user {
+  align-items: flex-end;
+  align-self: flex-end;
+}
+
+.message-label {
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+  margin-bottom: 5px;
+  padding: 0 4px;
+}
+
+.message-bubble {
+  padding: 14px 18px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.message-bubble--assistant {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 4px;
+  box-shadow: var(--shadow-soft);
+  color: var(--color-ink);
+}
+
+.message-bubble--user {
+  background: var(--color-teal);
+  color: white;
+  border-radius: var(--radius-md) var(--radius-md) 4px var(--radius-md);
+}
+
+.message-bubble--pending {
+  color: var(--color-ink-soft);
+  font-style: italic;
+}
+
+/* La ÚNICA rotura deliberada de la paleta calma -- el momento en que
+   más importa que se note distinto de todo lo demás. */
+.message-bubble--crisis {
+  background: var(--color-alert-soft);
+  border: 1px solid var(--color-alert);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+}
+
+.chat-error {
+  color: var(--color-alert);
+  font-size: 0.875rem;
+  margin: 0 32px 8px;
+}
+
+.chat-input-bar {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 18px 32px;
+  border-top: 1px solid var(--color-line);
+  background: var(--color-card-bg);
+  max-width: var(--max-width-content);
+  width: 100%;
+  margin: 0 auto;
+}
+
+.chat-input-bar textarea {
+  flex: 1;
+  resize: none;
+  padding: 12px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  max-height: 160px;
+}
+
+.chat-input-bar textarea:focus {
+  border-color: var(--color-teal);
+}
+
+.chat-input-bar .btn-primary {
+  padding: 12px 20px;
+  background: var(--color-teal);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.chat-input-bar .btn-primary:hover:not(:disabled) {
+  background: #0B7259;
+}
+
+.chat-input-bar .btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

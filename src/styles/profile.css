@@ -1,0 +1,210 @@
+/* src/styles/profile.css */
+
+.profile-page h1,
+.settings-page h1,
+.page-inner h1 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.page-inner {
+  padding: 32px;
+  max-width: var(--max-width-content);
+  width: 100%;
+  margin: 0 auto;
+  overflow-y: auto;
+}
+
+.profile-intro {
+  color: var(--color-ink-soft);
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+}
+
+.profile-empty {
+  color: var(--color-ink-soft);
+  font-style: italic;
+}
+
+.profile-section {
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.profile-section:last-child {
+  border-bottom: none;
+}
+
+.profile-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+
+.profile-section h3 {
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  margin: 16px 0 8px;
+}
+
+.profile-section ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.profile-section li {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.profile-facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.profile-fact {
+  display: flex;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.profile-fact dt {
+  color: var(--color-ink-soft);
+  min-width: 100px;
+}
+
+.profile-fact dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.profile-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-topic-tag {
+  background: var(--color-teal-soft);
+  color: var(--color-teal);
+  padding: 5px 12px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Ajustes ---------- */
+
+.settings-section {
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.settings-section h2 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.settings-detail {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--color-ink-soft);
+}
+
+.settings-danger p {
+  color: var(--color-ink-soft);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.settings-danger .field {
+  max-width: 280px;
+  margin-bottom: 16px;
+}
+
+.settings-danger input {
+  padding: 10px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: white;
+}
+
+.btn-danger {
+  padding: 12px 20px;
+  background: var(--color-alert);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #8A3626;
+}
+
+.btn-danger:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Progreso ---------- */
+
+.progress-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 180px;
+  margin: 28px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.progress-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.progress-bar-stack {
+  width: 100%;
+  max-width: 28px;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+  min-height: 2px;
+}
+
+.progress-bar-label {
+  font-size: 0.7rem;
+  color: var(--color-ink-soft);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.progress-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.progress-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--color-ink-soft);
+}
+
+.progress-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
