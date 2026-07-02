@@ -42,6 +42,7 @@ export default function Layout({ children }) {
 
   const [conversations, setConversations] = useState([]);
   const [selectedMood, setSelectedMood] = useState(null);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const refreshConversations = useCallback(() => {
     listConversations().then(setConversations).catch(() => {});
@@ -62,6 +63,7 @@ export default function Layout({ children }) {
 
   async function handleNewConversation() {
     const conversation = await createConversation();
+    setIsSidebarOpen(false);
     navigate(`/chat/${conversation.id}`);
   }
 
@@ -74,7 +76,37 @@ export default function Layout({ children }) {
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      {/* FIX (responsive): botón hamburguesa, solo visible en mobile
+          (oculto por CSS en desktop). Abre/cierra el sidebar como panel
+          superpuesto en vez de reflow -- más simple y rápido de armar
+          que un rediseño completo mobile-first. */}
+      <button
+        className="mobile-menu-button"
+        onClick={() => setIsSidebarOpen(true)}
+        aria-label="Abrir menú"
+        type="button"
+      >
+        ☰
+      </button>
+
+      {isSidebarOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={() => setIsSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside className={`sidebar ${isSidebarOpen ? 'sidebar--open' : ''}`}>
+        <button
+          className="sidebar-close-button"
+          onClick={() => setIsSidebarOpen(false)}
+          aria-label="Cerrar menú"
+          type="button"
+        >
+          ✕
+        </button>
+
         <div className="sidebar-brand">
           <span className="brand-icon" aria-hidden="true">◇</span>
           <div>
@@ -107,21 +139,42 @@ export default function Layout({ children }) {
             </button>
           </div>
 
-          <ConversationGroup title="Hoy" items={today} activeId={activeConversationId} />
-          <ConversationGroup title="Esta semana" items={thisWeek} activeId={activeConversationId} />
-          <ConversationGroup title="Anteriores" items={older} activeId={activeConversationId} />
+          <ConversationGroup
+            title="Hoy" items={today} activeId={activeConversationId}
+            onNavigate={() => setIsSidebarOpen(false)}
+          />
+          <ConversationGroup
+            title="Esta semana" items={thisWeek} activeId={activeConversationId}
+            onNavigate={() => setIsSidebarOpen(false)}
+          />
+          <ConversationGroup
+            title="Anteriores" items={older} activeId={activeConversationId}
+            onNavigate={() => setIsSidebarOpen(false)}
+          />
 
-          <NavLink to="/progress" className="history-item history-item--pinned">
+          <NavLink
+            to="/progress"
+            className="history-item history-item--pinned"
+            onClick={() => setIsSidebarOpen(false)}
+          >
             Mi progreso
           </NavLink>
-          <NavLink to="/resources" className="history-item history-item--pinned">
+          <NavLink
+            to="/resources"
+            className="history-item history-item--pinned"
+            onClick={() => setIsSidebarOpen(false)}
+          >
             Recursos
           </NavLink>
         </div>
 
         <div className="sidebar-footer">
-          <NavLink to="/profile" className="footer-link">Lo que recuerdo</NavLink>
-          <NavLink to="/settings" className="footer-link">Ajustes</NavLink>
+          <NavLink to="/profile" className="footer-link" onClick={() => setIsSidebarOpen(false)}>
+            Lo que recuerdo
+          </NavLink>
+          <NavLink to="/settings" className="footer-link" onClick={() => setIsSidebarOpen(false)}>
+            Ajustes
+          </NavLink>
           <button className="footer-link footer-link--button" onClick={handleLogout} type="button">
             Salir
           </button>
@@ -135,7 +188,7 @@ export default function Layout({ children }) {
   );
 }
 
-function ConversationGroup({ title, items, activeId }) {
+function ConversationGroup({ title, items, activeId, onNavigate }) {
   if (items.length === 0) return null;
 
   return (
@@ -146,6 +199,7 @@ function ConversationGroup({ title, items, activeId }) {
           key={c.id}
           to={`/chat/${c.id}`}
           className={`history-item ${activeId === c.id ? 'history-item--active' : ''}`}
+          onClick={onNavigate}
         >
           {c.title}
         </NavLink>

@@ -17,6 +17,19 @@ export async function getCurrentUser() {
   return data;
 }
 
+export async function forgotPassword(email) {
+  const { data } = await apiClient.post('/auth/forgot-password', { email });
+  return data;
+}
+
+export async function resetPassword(token, newPassword) {
+  const { data } = await apiClient.post('/auth/reset-password', {
+    token,
+    new_password: newPassword,
+  });
+  return data;
+}
+
 export async function sendChatMessage(message, conversationId = null) {
   const { data } = await apiClient.post('/chat', {
     message,

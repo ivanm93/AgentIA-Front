@@ -10,6 +10,7 @@ export default function LoginPage() {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -52,13 +53,23 @@ export default function LoginPage() {
 
           <label className="field">
             <span>Contraseña</span>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              autoComplete="current-password"
-            />
+            <div className="password-input-wrapper">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                autoComplete="current-password"
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+              >
+                {showPassword ? '🙈' : '👁'}
+              </button>
+            </div>
           </label>
 
           {error && <p className="field-error" role="alert">{error}</p>}
@@ -70,6 +81,9 @@ export default function LoginPage() {
 
         <p className="auth-switch">
           ¿Primera vez acá? <Link to="/register">Creá una cuenta</Link>
+        </p>
+        <p className="auth-switch">
+          <Link to="/forgot-password">¿Olvidaste tu contraseña?</Link>
         </p>
       </div>
     </div>
