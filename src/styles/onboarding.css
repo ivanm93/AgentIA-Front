@@ -1,0 +1,60 @@
+/* src/styles/onboarding.css */
+
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(33, 38, 43, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.onboarding-card {
+  background: var(--color-card-bg);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  max-width: 480px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(33, 38, 43, 0.2);
+}
+
+.onboarding-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+}
+
+.onboarding-section {
+  margin-bottom: 18px;
+}
+
+.onboarding-section h3 {
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  color: var(--color-teal);
+}
+
+.onboarding-section p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.onboarding-emergency {
+  background: var(--color-alert-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.onboarding-emergency h3 {
+  color: var(--color-alert);
+}
+
+.onboarding-button {
+  width: 100%;
+  margin-top: 4px;
+}

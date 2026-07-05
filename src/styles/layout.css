@@ -259,8 +259,27 @@
     width: 100%;
   }
 
-  .chat-header,
+  /* FIX: el botón hamburguesa es position:fixed en la esquina superior
+     izquierda (top:14, ocupa hasta ~52px de alto). Antes solo le dábamos
+     espacio HORIZONTAL al header (padding-left), pero el título vive en
+     esa misma franja vertical de arriba, así que el botón lo tapaba
+     igual. La solución robusta es empujar el contenido hacia ABAJO
+     (padding-top mayor a la altura del botón), así ni siquiera comparten
+     la misma fila -- no importa el ancho de nada. Se aplica también a
+     .page-inner (Perfil/Ajustes/Progreso/Recursos comparten el mismo
+     problema con sus títulos). */
+  .chat-header {
+    padding-top: 64px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
   .chat-input-bar {
-    padding-left: 60px;
+    padding-left: 20px;
+  }
+
+  .page-inner {
+    padding-top: 64px;
   }
 }

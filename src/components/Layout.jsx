@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { listConversations, createConversation, logMood } from '../api/endpoints';
+import OnboardingModal from './OnboardingModal';
 
 const MOODS = [
   { label: 'Triste', emoji: '😔', value: 'triste' },
@@ -76,6 +77,8 @@ export default function Layout({ children }) {
 
   return (
     <div className="app-shell">
+      <OnboardingModal />
+
       {/* FIX (responsive): botón hamburguesa, solo visible en mobile
           (oculto por CSS en desktop). Abre/cierra el sidebar como panel
           superpuesto en vez de reflow -- más simple y rápido de armar

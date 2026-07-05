@@ -8,6 +8,7 @@ import './styles/layout.css';
 import './styles/auth.css';
 import './styles/chat.css';
 import './styles/profile.css';
+import './styles/onboarding.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
