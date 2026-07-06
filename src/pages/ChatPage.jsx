@@ -13,12 +13,16 @@ export default function ChatPage() {
   const [isSending, setIsSending] = useState(false);
   const [isLoadingHistory, setIsLoadingHistory] = useState(true);
   const [error, setError] = useState(null);
-  const [ollamaOk, setOllamaOk] = useState(null);
+  const [aiOk, setAiOk] = useState(null);
 
   const scrollAnchorRef = useRef(null);
 
   useEffect(() => {
-    checkHealth().then((h) => setOllamaOk(h.ollama)).catch(() => setOllamaOk(false));
+    // FIX (Groq reemplaza a Ollama): el backend ahora reporta "groq" en
+    // vez de "ollama" -- Groq es el camino principal, Ollama quedó
+    // como fallback de emergencia que puede estar apagado sin que el
+    // chat deje de funcionar.
+    checkHealth().then((h) => setAiOk(h.groq)).catch(() => setAiOk(false));
   }, []);
 
   useEffect(() => {
@@ -92,9 +96,9 @@ export default function ChatPage() {
           <h1>Espacio seguro</h1>
           <p className="chat-header-sub">Todo lo que hablés queda solo aquí</p>
         </div>
-        {ollamaOk !== null && (
-          <span className={`status-badge ${ollamaOk ? 'status-badge--ok' : 'status-badge--off'}`}>
-            <span className="status-dot" /> {ollamaOk ? 'Ollama activo' : 'Ollama no disponible'}
+        {aiOk !== null && (
+          <span className={`status-badge ${aiOk ? 'status-badge--ok' : 'status-badge--off'}`}>
+            <span className="status-dot" /> {aiOk ? 'IA activa' : 'IA no disponible'}
           </span>
         )}
       </header>
@@ -115,7 +119,7 @@ export default function ChatPage() {
 
         {isSending && (
           <div className="message-row message-row--assistant">
-            <span className="message-label">Contigo</span>
+            <span className="message-label">WithYou</span>
             <div className="message-bubble message-bubble--assistant message-bubble--pending">
               Pensando...
             </div>
@@ -155,7 +159,7 @@ function ChatMessage({ message }) {
   if (message.isCrisisResponse) {
     return (
       <div className="message-row message-row--assistant">
-        <span className="message-label">Contigo</span>
+        <span className="message-label">WithYou</span>
         <div className="message-bubble message-bubble--crisis">
           {message.content}
         </div>
@@ -176,7 +180,7 @@ function ChatMessage({ message }) {
 
   return (
     <div className="message-row message-row--assistant">
-      <span className="message-label">Contigo</span>
+      <span className="message-label">WithYou</span>
       <div className="message-bubble message-bubble--assistant">
         {message.content}
       </div>

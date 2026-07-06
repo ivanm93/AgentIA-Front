@@ -113,7 +113,7 @@ export default function Layout({ children }) {
         <div className="sidebar-brand">
           <span className="brand-icon" aria-hidden="true">◇</span>
           <div>
-            <div className="brand-name">Contigo</div>
+            <div className="brand-name">WithYou</div>
             <div className="brand-sub">apoyo emocional</div>
           </div>
         </div>
